@@ -43,6 +43,14 @@
   setTimeout(function () { sp.classList.add('fora'); }, 9000);
   document.getElementById('tenta').addEventListener('click', abre);
   window.addEventListener('online', function () { if (off.style.display === 'flex') abre(); });
+  // iPhone com o app instalado: a altura da janela vem curta (falta a barra de status) e sobra faixa embaixo.
+  // Mede a tela de verdade e estica o app até a borda.
+  function alt() {
+    var h = window.innerHeight;
+    if (navigator.standalone) { var land = window.matchMedia('(orientation: landscape)').matches; h = Math.max(h, land ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height)); }
+    f.style.height = h + 'px';
+  }
+  alt(); window.addEventListener('resize', alt); window.addEventListener('orientationchange', function () { setTimeout(alt, 300); });
   abre();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
