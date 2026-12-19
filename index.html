@@ -13,9 +13,11 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-  html,body{margin:0;height:100%;background:#0B1A16;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  html,body{margin:0;height:100vh;background:#0B1A16;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
   /* tela cheia: o próprio app já cuida do entalhe e da barra de baixo (evita espaço em dobro no iPhone) */
-  #app{position:fixed;top:0;left:0;width:100%;height:100vh;border:0;display:block;background:#103930} /* 100vh: no iPhone instalado, 100% fica curto do tamanho da barra de status e sobrava faixa preta embaixo */
+  /* iPhone instalado: o "100%" e o position:fixed ficam presos a uma área mais curta (falta a altura da barra de status) e cortam/encurtam o app.
+     Por isso a página inteira tem 100vh (tela toda) e o app fica "absolute" dentro dela, não "fixed". */
+  #app{position:absolute;top:0;left:0;width:100%;height:100vh;border:0;display:block;background:#103930}
   #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
           background:radial-gradient(circle at 50% 42%,#16403A 0,#0B1A16 70%);color:#D4B575;transition:opacity .35s ease;z-index:2}
   #splash img{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 40px rgba(0,0,0,.45)}
@@ -43,14 +45,6 @@
   setTimeout(function () { sp.classList.add('fora'); }, 9000);
   document.getElementById('tenta').addEventListener('click', abre);
   window.addEventListener('online', function () { if (off.style.display === 'flex') abre(); });
-  // iPhone com o app instalado: a altura da janela vem curta (falta a barra de status) e sobra faixa embaixo.
-  // Mede a tela de verdade e estica o app até a borda.
-  function alt() {
-    var h = window.innerHeight;
-    if (navigator.standalone) { var land = window.matchMedia('(orientation: landscape)').matches; h = Math.max(h, land ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height)); }
-    f.style.height = h + 'px';
-  }
-  alt(); window.addEventListener('resize', alt); window.addEventListener('orientationchange', function () { setTimeout(alt, 300); });
   abre();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
